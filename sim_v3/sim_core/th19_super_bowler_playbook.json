@@ -1,0 +1,62 @@
+{
+  "meta_version": "TH19_Nov2026_NoSquad",
+  "primary_strategy": "Super Bowler Smash + Queen Charge + Recall",
+  "sources": [
+    {
+      "creator": "Aky16 Gaming",
+      "url": "https://youtu.be/COIT60jp1z8",
+      "date": "2026-11-28"
+    },
+    {
+      "creator": "CorruptYT",
+      "url": "https://youtu.be/du--vCmLD9w",
+      "date": "2026-11-25"
+    }
+  ],
+  "heroes_and_equipment": {
+    "Archer Queen": {
+      "equipment": [
+        "Action Figure",
+        "Monolith Arrow"
+      ],
+      "pet": "Angry Jelly",
+      "role": "Safe-side Queen Charge slice + Recall into main push"
+    },
+    "Grand Warden": {
+      "equipment": [
+        "Eternal Tome",
+        "Heroic Torch"
+      ],
+      "pet": "Unicorn/Frosty",
+      "role": "Core push protection; delay Heroic Torch into core under Rage"
+    },
+    "Barbarian King": {
+      "equipment": [
+        "Spiky Ball",
+        "Snake Bracelet"
+      ],
+      "pet": "Phoenix/Yak",
+      "role": "Opposite-flank funnel + tank enemy heroes/guardians"
+    },
+    "Dragon Duke": {
+      "equipment": [
+        "Flame Blower",
+        "Rocket Backpack"
+      ],
+      "pet": "Phoenix",
+      "role": "12-tile compartment clear + funnel cut"
+    }
+  },
+  "siege_decision_rule": {
+    "Sky Wagon": "Choose when no Air Defenses threaten the entry lane (~50-60% of bases).",
+    "Troop Launcher": "Choose for longer pathing needing extra tankiness, Wall Breakers, and SAM-scouting Balloons."
+  },
+  "tactical_priors": [
+    "NEVER Queen Charge directly into a TH19 cluster with all defending heroes + Guardian + CC + Rage Tower + Firespitter.",
+    "Take a clean 'Slice of the Pie' on a safe flank to eliminate a key defense (Monolith or Revenge Tower) and create a straight beeline through the core.",
+    "Recall Archer Queen + Healers once Angry Jelly expires or key value is secured, then merge with Super Bowlers + Warden + Ruin Witches.",
+    "Delay Warden Eternal Tome + Heroic Torch until Super Bowlers penetrate the core under Rage.",
+    "Save Overgrowth to isolate backside Rage Tower / Spiky Towers / Infernos / Revenge Tower.",
+    "Use Freeze or Totem Spell (14,000 HP) to absorb defending Guardian (Smasher / Logger) damage."
+  ]
+}

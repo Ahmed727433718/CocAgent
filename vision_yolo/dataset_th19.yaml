@@ -1,0 +1,31 @@
+# Ultralytics YOLOv8 / YOLOv11 Dataset Config for Clash of Clans TH19
+path: /content/coc_yolo_dataset
+train: images/train
+val: images/val
+
+names:
+  0: Town Hall 19
+  1: Clan Castle
+  2: Firecracker Tower
+  3: Spiky Tower
+  4: Monolith
+  5: Multi-Archer Tower
+  6: Ricochet Cannon
+  7: Multi-Gear Tower
+  8: Firespitter
+  9: Super Wizard Tower
+  10: Revenge Tower
+  11: Inferno Tower
+  12: X-Bow
+  13: Air Defense
+  14: Spell Tower
+  15: Bomb Tower
+  16: Wizard Tower
+  17: Mortar
+  18: Air Sweeper
+  19: Builder's Hut
+  20: Crafting Station
+  21: Giga Bomb
+  22: Army Camp
+  23: Gold Storage
+  24: Gold Mine
