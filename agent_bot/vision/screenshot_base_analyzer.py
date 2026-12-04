@@ -55,11 +55,11 @@ TH19_MAX_COUNTS: Dict[str, int] = {
 
 def compute_diamond_corners(w: int, h: int) -> np.ndarray:
     cx = w * 0.50
-    top_y = h * 0.08
-    bot_y = h * 0.84
+    top_y = h * 0.03
+    bot_y = h * 0.89
     cy = (top_y + bot_y) * 0.50
     half_h = (bot_y - top_y) * 0.50
-    half_w = min(w * 0.44, half_h * 1.68)
+    half_w = min(w * 0.48, half_h * 1.88)
     return np.array([
         [cx, top_y],
         [cx + half_w, cy],
@@ -153,7 +153,7 @@ def _filter_yolo_detections(raw_dets: List[Dict[str, Any]], diamond_poly: np.nda
         x1, y1, x2, y2 = d["bbox"]
         # Use bottom-center anchor (building footprint base!) for exact isometric containment
         ax, ay = (x1 + x2) * 0.5, y1 + (y2 - y1) * 0.72
-        if cv2.pointPolygonTest(diamond_poly, (float(ax), float(ay)), True) >= -14.0:
+        if cv2.pointPolygonTest(diamond_poly, (float(ax), float(ay)), True) >= -26.0:
             in_poly.append(d)
 
     # Step 2: Sort by confidence descending & run cross-class NMS
@@ -175,6 +175,10 @@ def _filter_yolo_detections(raw_dets: List[Dict[str, Any]], diamond_poly: np.nda
                 continue
             spell_tower_total += 1
             final_dets.append(d)
+            continue
+
+        # Strict high-confidence guard for rare / TH19-exclusive defenses (prevents hallucinating absent defenses on TH18!)
+        if cls in ("firecracker_tower", "spiky_tower", "revenge_tower", "monolith") and d["conf"] < 0.58:
             continue
         cap = TH19_MAX_COUNTS.get(cls, 6)
         if counts.get(cls, 0) >= cap:
