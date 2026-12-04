@@ -55,7 +55,7 @@ TH19_MAX_COUNTS: Dict[str, int] = {
 
 def compute_diamond_corners(w: int, h: int) -> np.ndarray:
     cx = w * 0.50
-    top_y = h * 0.03
+    top_y = h * 0.012
     bot_y = h * 0.89
     cy = (top_y + bot_y) * 0.50
     half_h = (bot_y - top_y) * 0.50
@@ -259,7 +259,7 @@ def analyze_screenshot_base(image_path: str, yolo_weights: Optional[str] = None)
                 x1, y1, x2, y2 = box.xyxy[0].tolist()
                 conf = float(box.conf[0])
                 cx, cy = (x1 + x2) * 0.5, y1 + (y2 - y1) * 0.72
-                if cy > h * 0.83 or cy < h * 0.05 or (cx < w * 0.11 and cy > h * 0.38):
+                if cy > h * 0.83 or cy < h * 0.010 or (cx < w * 0.11 and cy > h * 0.38):
                     continue
                 cls_name = _classify_spell_tower_mode(img, x1, y1, x2, y2) if raw_cls == "spell_tower" else raw_cls
                 gp = cv2.perspectiveTransform(np.array([[[cx, cy]]], dtype=np.float32), H_p2g)[0][0]
@@ -363,7 +363,7 @@ def analyze_screenshot_base(image_path: str, yolo_weights: Optional[str] = None)
         "defending_heroes_pos": defending_heroes_pos,
         "spatial_10ch": spatial_10ch,
         "yolo_detections": yolo_detections,
-        "source_mode": f"yolo_v5.1({len(yolo_detections)})+physics" if len(yolo_detections) >= 4 else "isometric_cv_v5.1",
+        "source_mode": f"yolo_v5.3({len(yolo_detections)})+physics" if len(yolo_detections) >= 4 else "isometric_cv_v5.1",
     }
 
 
@@ -387,7 +387,7 @@ def render_yolo_debug_image(image_path: str, base_analysis: Dict[str, Any], out_
         cv2.putText(img, f"{cls} {int(d['conf']*100)}%", (x1, max(16, y1 - 4)), cv2.FONT_HERSHEY_SIMPLEX, 0.40, color, 1, cv2.LINE_AA)
 
     cv2.rectangle(img, (0, 0), (w, 38), (12, 18, 32), -1)
-    cv2.putText(img, f"YOLO DEBUG v5.1 (Filtered) | Boxes: {len(dets)} | Mode: {base_analysis['source_mode']} | TH Lock: {base_analysis['th_detected']}",
+    cv2.putText(img, f"YOLO DEBUG v5.3 (Filtered) | Boxes: {len(dets)} | Mode: {base_analysis['source_mode']} | TH Lock: {base_analysis['th_detected']}",
                 (10, 25), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (255, 255, 255), 2, cv2.LINE_AA)
     cv2.imwrite(out_path, img, [int(cv2.IMWRITE_JPEG_QUALITY), 90])
     return out_path
